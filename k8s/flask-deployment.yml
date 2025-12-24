@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flask
+  template:
+    metadata:
+      labels:
+        app: flask
+    spec:
+      containers:
+      - name: flask
+        image: 659571592539.dkr.ecr.us-east-1.amazonaws.com/flask-app:v1
+        env:
+        - name: DB_HOST
+          value: mysql
+        ports:
+        - containerPort: 5000
+
